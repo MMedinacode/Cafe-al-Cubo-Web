@@ -348,7 +348,7 @@ main{padding-top:var(--header-h);}
   .hamburger{display:flex;}
 
   .hero{padding-top:40px;}
-  .section-inner{padding:48px 20px 56px;padding-right:calc(20px + 60px);}
+  .section-inner{padding:48px 20px 56px;}   /* era padding-right:80px: el contenido quedaba descentrado en todo celular (02-10-2026) */
   .floating-widget{right:14px;bottom:14px;}
   .fab{width:50px;height:50px;}
   .fab svg{width:22px;height:22px;}
