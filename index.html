@@ -1,509 +1,143 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-CL">
 <head>
-<meta charset="UTF-8">
-<!-- ✅ ACTUALIZADO 15-09-2026 (Matías): logo real agregado (fotos/logo.jpg) en
-     header, loader y footer. Carta reorganizada con pestañas por sección
-     (Café / Pastelería propia / Salado / Té e infusiones), igual que en el
-     resto del portafolio — sin productos nuevos, mismos datos reales de
-     antes, solo cambia la forma de mostrarlos. Horario e Instagram
-     revisados, sin cambios: siguen correctos. -->
-<!-- Estas paginas son DEMOS de venta, no el sitio oficial del local.
-     Llevan el nombre, el logo, las resenas y el horario reales del
-     negocio, asi que si Google las indexara un cliente del local podria
-     confundirlas con su sitio real y ver datos desactualizados. Por eso
-     se marcan como noindex: se pueden abrir con el link directo (que es
-     como se mandan al cliente) pero no aparecen en buscadores.
-     Cuando un local contrate y la pagina pase a ser su sitio oficial,
-     hay que QUITAR esta etiqueta para que Google si la indexe. -->
-<meta name="robots" content="noindex, nofollow">
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Café al Cubo — Cafetería de Especialidad en Providencia</title>
-
-<!-- Tarjeta al compartir el link (WhatsApp, Instagram, correo). -->
-<meta name="theme-color" content="#1C1C1C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231C1C1C'/%3E%3Ctext x='32' y='47' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-weight='bold' fill='%23F7F4EE'%3EC%3C/text%3E%3C/svg%3E">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="es_CL">
-<meta property="og:site_name" content="Café al Cubo">
-<meta property="og:title" content="Café al Cubo — Cafetería de Especialidad en Providencia">
-<meta property="og:description" content="Café al Cubo, cafetería de especialidad en Seminario 189, Providencia. Café de especialidad, canelés, galletas de pie de limón y planchados, en un espacio accesible y perfecto para trabajar.">
-<meta property="og:url" content="https://mmedinacode.github.io/Cafe-al-Cubo-Web/">
-<meta property="og:image" content="https://mmedinacode.github.io/Cafe-al-Cubo-Web/fotos/fachada.jpg">
-<meta property="og:image:alt" content="Café al Cubo | Cafetería de Especialidad">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Café al Cubo, cafetería de especialidad en Seminario 189, Providencia. Café de especialidad, canelés, galletas de pie de limón y planchados, en un espacio accesible y perfecto para trabajar.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Café al Cubo · Cafetería de especialidad</title>
+<meta name="description" content="Cafetería de especialidad con canelés y pastelería propia, en Seminario 189.">
+<meta name="theme-color" content="#0b3b2a">
+<meta property="og:title" content="Café al Cubo · Cafetería de especialidad">
+<meta property="og:description" content="Cafetería de especialidad con canelés y pastelería propia, en Seminario 189.">
+<meta property="og:image" content="https://mmedinacode.github.io/Cafe-al-Cubo-Web/fotos/portada.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b3b2a%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-family%3D%27sans-serif%27%20font-size%3D%2738%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=02102026">
-<link rel="stylesheet" href="pulido.css">
-
-<!-- ══════════════════════════════════════════════════════════════
-     Datos estructurados (schema.org)
-     ══════════════════════════════════════════════════════════════
-     Esto no se ve en la página: lo lee Google. Le dice que acá hay
-     un negocio con nombre, dirección, teléfono y horario, en vez de
-     un texto cualquiera. Es lo que permite salir como ficha y no
-     sólo como un resultado más.
-
-     Todo lo de abajo ya está publicado en esta misma página. Si un
-     dato no estaba, el campo simplemente no aparece. -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CafeOrCoffeeShop",
-  "name": "Café al Cubo",
-  "description": "Café al Cubo, cafetería de especialidad en Seminario 189, Providencia. Café de especialidad, canelés, galletas de pie de limón y planchados, en un espacio accesible y perfecto para trabajar.",
-  "image": "https://mmedinacode.github.io/Cafe-al-Cubo-Web/fotos/fachada.jpg",
-  "url": "https://mmedinacode.github.io/Cafe-al-Cubo-Web/",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Seminario 189",
-    "addressLocality": "Providencia",
-    "addressRegion": "Región Metropolitana",
-    "addressCountry": "CL"
-  },
-  "sameAs": [
-    "https://www.instagram.com/cafe.alcubo"
-  ],
-  "openingHoursSpecification": [
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Monday",
-      "opens": "08:00",
-      "closes": "19:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Tuesday",
-      "opens": "08:00",
-      "closes": "19:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Wednesday",
-      "opens": "08:00",
-      "closes": "19:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Thursday",
-      "opens": "08:00",
-      "closes": "19:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Friday",
-      "opens": "08:00",
-      "closes": "19:30"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Saturday",
-      "opens": "09:00",
-      "closes": "14:00"
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": "Sunday",
-      "opens": "09:00",
-      "closes": "14:00"
-    }
-  ]
-}
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@700&amp;family=Figtree:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="estilos.css">
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anda')</script>
 </head>
 <body>
-
-<!-- Pantalla de carga breve: se oculta sola apenas el DOM está listo (script.js) -->
-<div id="loader" class="loader">
-  <img class="loader-cube" src="fotos/logo.jpg" alt="Café al Cubo">
-</div>
-
-<header class="header" id="header">
-  <div class="header-inner">
-    <a href="#inicio" class="brand" data-tab-link="inicio">
-      <img class="brand-cube" src="fotos/logo.jpg" alt="">
-      <span class="brand-name">Café al Cubo<sup>3</sup></span>
-    </a>
-
-    <nav class="nav-links" id="navLinks">
-      <button class="nav-link active" data-tab-link="inicio">Inicio</button>
-      <button class="nav-link" data-tab-link="nosotros">Nosotros</button>
-      <button class="nav-link" data-tab-link="carta">Carta</button>
-      <button class="nav-link" data-tab-link="resenas">Reseñas</button>
-      <button class="nav-link" data-tab-link="visitanos">Visítanos</button>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header>
+  <div class="ancho barra">
+    <a class="marca" href="#inicio">Café al Cubo</a>
+    <nav aria-label="Principal">
+      <a href="#inicio">Inicio</a><a href="#carta">Carta</a><a href="#nosotros">El local</a><a href="#resenas">Reseñas</a><a href="#visitanos">Visítanos</a><i class="riel" aria-hidden="true"></i>
     </nav>
-
-    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="boton claro chico" href="https://www.instagram.com/cafe.alcubo/" target="_blank" rel="noopener">Instagram</a>
   </div>
 </header>
 
-<div class="nav-overlay" id="navOverlay"></div>
-
-<main>
-
-  <!-- ================= INICIO ================= -->
-  <section class="tab-section active" id="inicio" data-tab="inicio">
-
-    <div class="hero">
-      <div class="hero-text reveal">
-        <span class="eyebrow">Cafetería de especialidad · Providencia</span>
-        <h1>El café,<br>llevado <em>al cubo</em>.</h1>
-        <p class="hero-sub">Café de especialidad, pastelería propia y un espacio pensado para quedarse — a trabajar, a conversar o simplemente a disfrutar un buen café.</p>
-        <div class="hero-cta">
-          <button class="btn btn-primary" data-tab-link="carta">Ver la carta</button>
-          <button class="btn btn-outline" data-tab-link="visitanos">Cómo llegar</button>
-        </div>
-        <div class="hero-rating">
-          <span class="stars">★★★★★</span>
-          <strong>4.9</strong>
-          <span>(71 opiniones en Google)</span>
-        </div>
+<main id="contenido" tabindex="-1">
+<section class="apartado activo" id="inicio">
+  <div class="camino">
+    <div class="escenario">
+      <img src="fotos/cubo-latte-art.webp" alt="" style="object-position:50% 45%" loading="lazy" fetchpriority="low">
+      <img src="fotos/cubo-maquina.webp" alt="" style="object-position:50% 60%" loading="lazy" fetchpriority="low">
+      <img src="fotos/cubo-fachada.webp" alt="Fachada de Café al Cubo con la vitrina iluminada" style="object-position:50% 50%" fetchpriority="high">
+      <div class="escena">
+        <h1>Café, cuidado al cubo</h1>
+        <p class="bajada">Cafetería de especialidad con canelés y pastelería propia, en Seminario 189.</p>
+        <p class="estado"><span class="status-dot"></span><span id="statusText"></span></p>
+        <p class="botones"><a class="boton claro" href="#carta">Ver la carta</a><a class="boton linea" href="#visitanos">Cómo llegar</a></p>
       </div>
-      <div class="hero-visual reveal">
-        <div class="hero-cube-bg"></div>
-        <div class="hero-photo">
-          <!-- Foto REAL del local, de su propia ficha de Google Maps (11-09-2026) -->
-          <img src="fotos/fachada.jpg" alt="Fachada de Café al Cubo en Seminario 189, con su toldo burdeos y la pizarra de horarios">
-        </div>
+      <div class="escena">
+        <h2>De la carta</h2>
+        <ul id="barra"></ul>
+      </div>
+      <div class="escena">
+        <h2>Te esperamos</h2>
+        <p class="bajada">Seminario 189, Providencia</p>
+        <p class="botones"><a class="boton claro" href="https://www.google.com/maps/dir/?api=1&amp;destination=Caf%C3%A9%20al%20Cubo%2C%20Seminario%20189%2C%20Providencia" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="boton linea" href="https://www.instagram.com/cafe.alcubo/" target="_blank" rel="noopener">Escribir por Instagram</a></p>
       </div>
     </div>
-
-    <div class="trust-bar reveal">
-      <div class="trust-item">
-        <span class="trust-icon">☕</span>
-        <span>Café de especialidad</span>
-      </div>
-      <div class="trust-item">
-        <span class="trust-icon">💻</span>
-        <span>Ideal para trabajar</span>
-      </div>
-      <div class="trust-item">
-        <span class="trust-icon">♿</span>
-        <span>Espacio 100% accesible</span>
-      </div>
-      <div class="trust-item">
-        <span class="trust-icon">⭐</span>
-        <span>4.9★ · 71 reseñas</span>
+  </div>
+  <div class="salida">
+    <div class="ancho bloque">
+      <div class="titular"><h2>También hay</h2><a class="enlace" href="#carta">Ver la carta completa</a></div>
+      <ul id="destacados" class="destacados"></ul>
+    </div>
+  </div>
+  <div class="velo">
+    <div class="ancho par">
+      <img src="fotos/cubo-coldbrew-brownie.webp" alt="Café frío y un brownie sobre una tabla" loading="lazy">
+      <div>
+        <h2>Tarjeta Cliente Regalón</h2>
+        <p class="grande-texto">Junta nueve timbres por tus cafés y el décimo va por cuenta de la casa. Pídela en la barra.</p>
+        <p class="botones"><a class="boton" href="https://www.instagram.com/cafe.alcubo/" target="_blank" rel="noopener">Escribir por Instagram</a></p>
       </div>
     </div>
+  </div>
+</section>
 
-    <section class="section-inner">
-      <div class="highlight-grid">
-        <div class="highlight-card reveal">
-          <span class="card-cube"></span>
-          <h3>Pastelería propia</h3>
-          <p>Canelés y galletas de pie de limón son lo que más repiten nuestros clientes en Google — hechos en casa, sin apuro.</p>
-        </div>
-        <div class="highlight-card reveal">
-          <span class="card-cube"></span>
-          <h3>Un lugar para quedarse</h3>
-          <p>Google lo destaca como un buen lugar para trabajar con el computador y para sentarse solo a tomar algo con calma — nada de apuro por la mesa.</p>
-        </div>
-        <div class="highlight-card reveal">
-          <span class="card-cube"></span>
-          <h3>Trato cercano</h3>
-          <p>El dueño responde personalmente cada reseña en Google, agradeciendo por nombre — un detalle poco común que nuestros clientes valoran.</p>
-        </div>
-        <!-- Programa real, publicado en su Instagram el 13-08-2026. -->
-        <div class="highlight-card reveal">
-          <span class="card-cube"></span>
-          <h3>Tarjeta Cliente Regalón</h3>
-          <p>Junta nueve timbres por tus cafés y el décimo va por nuestra cuenta. Pídela en la barra la próxima vez que vengas.</p>
-        </div>
-      </div>
-    </section>
+<section class="apartado" id="carta">
+  <div class="cabeza">
+    <img src="fotos/cubo-vitrina-precios.webp" alt="" style="object-position:50% 45%" loading="lazy">
+    <div class="ancho"><h1>Carta</h1><p class="bajada">La pastelería lleva los precios de la vitrina. El resto se consulta en la barra.</p></div>
+  </div>
+  <div class="ancho bloque" id="lista"></div>
+</section>
 
-  </section>
+<section class="apartado" id="nosotros">
+  <div class="cabeza">
+    <img src="fotos/cubo-maquina.webp" alt="" style="object-position:50% 60%" loading="lazy">
+    <div class="ancho"><h1>El local</h1><p class="bajada">Seminario 189, Providencia</p></div>
+  </div>
+  <div class="ancho par bloque">
+    <div><h2>Un lugar para quedarse</h2><p class="grande-texto">Un espacio cuidado, para trabajar tranquilo con el notebook o sentarse a leer sin que nadie apure la mesa.</p></div>
+    <img src="fotos/cubo-maquina.webp" alt="Máquina de café espresso" loading="lazy">
+  </div>
+  <div class="velo">
+    <div class="ancho">
+      <h2>Lo que vas a encontrar</h2>
+      <dl class="cuidados"><div><dt>El café</dt><dd>De especialidad, con el grano de la casa.</dd></div><div><dt>La pastelería</dt><dd>Canelés y galletas propias.</dd></div><div><dt>Para todos</dt><dd>Entrada y mesas accesibles para sillas de ruedas.</dd></div></dl>
+      <div class="galeria"><img src="fotos/cubo-tostadas-palta.webp" alt="Tostadas con palta" loading="lazy"><img src="fotos/cubo-caneles.webp" alt="Canelés sobre una tabla" loading="lazy"><img src="fotos/cubo-matcha.webp" alt="Matcha en vaso" loading="lazy"></div>
+    </div>
+  </div>
+</section>
 
-  <!-- ================= NOSOTROS ================= -->
-  <section class="tab-section" id="nosotros" data-tab="nosotros">
-    <section class="section-inner narrow">
-      <span class="eyebrow">Nuestra historia</span>
-      <h2 class="reveal">Café, cuidado al cubo</h2>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>Café al Cubo nació en Providencia con una idea simple detrás de su nombre: elevar cada detalle — el café, la atención, la pastelería — al cubo. No se trata solo de servir un buen café, sino de que la experiencia completa valga la pena, desde la primera taza hasta la última miga del canelé.</p>
-          <p>Es un espacio pequeño y cuidado, con entrada y mesas accesibles para sillas de ruedas, donde tanto se puede llegar a trabajar tranquilo con el notebook como a sentarse solo a leer sin que nadie apure la mesa — algo que sus propios clientes destacan en Google como uno de sus puntos fuertes.</p>
-          <p>La pastelería es de casa: canelés, galletas de pie de limón y una carta de té e infusiones que sus clientas describen como "maravillosa". Todo pensado para que la próxima taza de café sea motivo suficiente para volver.</p>
-        </div>
-        <div class="about-photo reveal">
-          <!-- Foto REAL del local, de su propia ficha de Google Maps (11-09-2026) -->
-          <img src="fotos/tostadas-palta.jpg" alt="Tostadas de palta con queso y un café con leche sobre la tabla de madera">
-        </div>
-      </div>
+<section class="apartado" id="resenas">
+  <div class="cabeza">
+    <img src="fotos/cubo-coldbrew-brownie.webp" alt="" style="object-position:50% 60%" loading="lazy">
+    <div class="ancho"><h1>Reseñas</h1><p class="bajada">4,9 en Google con 71 opiniones</p></div>
+  </div>
+  <div class="ancho bloque resenas">
+    <figure class=primera><blockquote>El mejor planchado de mi vida, lo amé. Con una carta de té e infusiones maravillosa.</blockquote><figcaption>Carola Pino, en Google</figcaption></figure><figure><blockquote>Me gusta mucho ir a este café. La comida y el café es muuuy rico.</blockquote><figcaption>Sara Fernández, en Google</figcaption></figure><figure><blockquote>La atención muy buena y el local muy bonito.</blockquote><figcaption>Mauricio Villalón, en Google</figcaption></figure>
+  </div>
+</section>
 
-      <div class="quote-block reveal">
-        <p>"Un grato lugar, cálido y acogedor, quienes atienden son muy amorosas y conversadoras... El mejor planchado de mi vida. Con una carta de té e infusiones maravillosa."</p>
-        <span>— Carola Pino, en Google</span>
-      </div>
-
-      <!-- Todas estas fotos son REALES, de su propia ficha de Google Maps
-           (11-09-2026). Ninguna es de banco de imágenes. -->
-      <div class="galeria reveal">
-        <figure><img src="fotos/caneles.jpg" alt="Canelés recién horneados en la vitrina de Café al Cubo" loading="lazy"></figure>
-        <figure><img src="fotos/latte-art.jpg" alt="Café con leche con arte en la espuma, servido en taza de cerámica" loading="lazy"></figure>
-        <figure><img src="fotos/matcha.jpg" alt="Matcha latte preparado en Café al Cubo" loading="lazy"></figure>
-        <figure><img src="fotos/coldbrew-brownie.jpg" alt="Cold brew acompañado de un brownie" loading="lazy"></figure>
-        <figure><img src="fotos/maquina.jpg" alt="La máquina de espresso de la barra de Café al Cubo" loading="lazy"></figure>
-      </div>
-    </section>
-  </section>
-
-  <!-- ================= CARTA ================= -->
-  <section class="tab-section" id="carta" data-tab="carta">
-    <section class="section-inner">
-      <span class="eyebrow">Lo que se sirve</span>
-      <h2 class="reveal">Nuestra Carta</h2>
-      <p class="section-lead reveal">Los precios de la pastelería son los de nuestra vitrina. El resto de la carta se consulta en el local.</p>
-
-      <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="Categorías de la carta">
-        <button class="menu-tab active" type="button" data-cat="cafe">Café</button>
-        <button class="menu-tab" type="button" data-cat="pasteleria">Pastelería propia</button>
-        <button class="menu-tab" type="button" data-cat="salado">Salado</button>
-        <button class="menu-tab" type="button" data-cat="te">Té e infusiones</button>
-        <button class="menu-tab" type="button" data-cat="bebidas">Bebidas</button>
-      </div>
-
-      <div class="menu-categories">
-
-        <div class="menu-cat active reveal" data-cat="cafe">
-          <div class="menu-cat-head">
-            <span class="cube-dot" aria-hidden="true"></span>
-            <h3>Café</h3>
-            <span class="menu-cat-count">3 productos</span>
-          </div>
-          <div class="menu-grid">
-            <div class="menu-item"><div class="mi-info"><span class="name">Flat white</span><span class="mi-leader" aria-hidden="true"></span><span class="price">Consultar</span></div></div>
-            <div class="menu-item"><div class="mi-info"><span class="name">Capuchino</span><span class="mi-leader" aria-hidden="true"></span><span class="price">Consultar</span></div></div>
-            <div class="menu-item"><div class="mi-info"><span class="name">Café de especialidad (grano de la casa)</span><span class="mi-leader" aria-hidden="true"></span><span class="price">Consultar</span></div></div>
-          </div>
-        </div>
-
-        <div class="menu-cat reveal" data-cat="pasteleria">
-          <div class="menu-cat-head">
-            <span class="cube-dot" aria-hidden="true"></span>
-            <h3>Pastelería propia</h3>
-            <span class="menu-cat-count">3 productos</span>
-          </div>
-          <!-- Precios REALES, leídos de las pizarritas de su propia vitrina en una
-               foto de su ficha de Google Maps (11-09-2026). 19-09-2026: el cuarto
-               cartel, que se había dado por ilegible, sí se lee ampliando la foto —
-               dice JUGO ... EMBOTELLADO y $2.800. Va abajo, en Bebidas, porque es
-               una bebida y no pastelería.
-               Las dos pizarritas pequeñas nombran las variedades del día (dulce de
-               leche con nuez y chips de chocolate) al precio del cartel de GALLETA,
-               pero NO se publican: son las de ese día, rotan, y el nombre entero se
-               partía en cinco líneas en móvil. -->
-          <div class="menu-grid">
-            <div class="menu-item"><div class="mi-info"><span class="name">Canelé</span><span class="mi-leader" aria-hidden="true"></span><span class="price">$2.500</span></div></div>
-            <div class="menu-item"><div class="mi-info"><span class="name">Galleta</span><span class="mi-leader" aria-hidden="true"></span><span class="price">$2.500</span></div></div>
-            <div class="menu-item"><div class="mi-info"><span class="name">Galleta "pie de limón"</span><span class="mi-leader" aria-hidden="true"></span><span class="price">$2.700</span></div></div>
-          </div>
-        </div>
-
-        <div class="menu-cat reveal" data-cat="salado">
-          <div class="menu-cat-head">
-            <span class="cube-dot" aria-hidden="true"></span>
-            <h3>Salado</h3>
-            <span class="menu-cat-count">1 producto</span>
-          </div>
-          <div class="menu-grid">
-            <div class="menu-item"><div class="mi-info"><span class="name">Planchado (sándwich prensado)</span><span class="mi-leader" aria-hidden="true"></span><span class="price">Consultar</span></div></div>
-          </div>
-        </div>
-
-        <div class="menu-cat reveal" data-cat="te">
-          <div class="menu-cat-head">
-            <span class="cube-dot" aria-hidden="true"></span>
-            <h3>Té e infusiones</h3>
-            <span class="menu-cat-count">1 producto</span>
-          </div>
-          <div class="menu-grid">
-            <div class="menu-item"><div class="mi-info"><span class="name">Selección de tés e infusiones</span><span class="mi-leader" aria-hidden="true"></span><span class="price">Consultar</span></div></div>
-          </div>
-        </div>
-
-        <div class="menu-cat reveal" data-cat="bebidas">
-          <div class="menu-cat-head">
-            <span class="cube-dot" aria-hidden="true"></span>
-            <h3>Bebidas</h3>
-            <span class="menu-cat-count">1 producto</span>
-          </div>
-          <div class="menu-grid">
-            <div class="menu-item"><div class="mi-info"><span class="name">Jugo embotellado</span><span class="mi-leader" aria-hidden="true"></span><span class="price">$2.800</span></div></div>
-          </div>
-        </div>
-
-      </div>
-
-      <p class="menu-tags-title reveal">Lo que más mencionan las reseñas de Google:</p>
-      <div class="menu-tags reveal">
-        <span>#canelé (9)</span>
-        <span>#galletas (5)</span>
-        <span>#carta (5)</span>
-        <span>#flat white (4)</span>
-      </div>
-    </section>
-  </section>
-
-  <!-- ================= RESEÑAS ================= -->
-  <section class="tab-section" id="resenas" data-tab="resenas">
-    <section class="section-inner">
-      <span class="eyebrow">Lo que dicen en Google</span>
-      <h2 class="reveal">Reseñas reales</h2>
-      <div class="rating-summary reveal">
-        <span class="rating-big">4.9</span>
-        <div>
-          <span class="stars">★★★★★</span>
-          <p>71 opiniones en Google Maps</p>
-        </div>
-      </div>
-
-      <div class="reviews-grid">
-        <div class="review-card reveal">
-          <div class="review-head">
-            <span class="review-avatar">SF</span>
-            <div>
-              <strong>Sara Fernández</strong>
-              <span>6 opiniones</span>
-            </div>
-          </div>
-          <span class="stars">★★★★★</span>
-          <p>"Me gusta mucho ir a este café. La comida y el café es muuuy rico. Recomiendo pedir el planchadito. Atienden muy bien y hay mucha buena onda. Si o si prueben las galletitas de pie de limón, no te vas a arrepentir."</p>
-        </div>
-
-        <div class="review-card reveal">
-          <div class="review-head">
-            <span class="review-avatar">CP</span>
-            <div>
-              <strong>Carola Pino</strong>
-              <span>Local Guide · 7 opiniones</span>
-            </div>
-          </div>
-          <span class="stars">★★★★★</span>
-          <p>"Un grato lugar, cálido y acogedor, quienes atienden son muy amorosas y conversadoras. El mejor planchado de mi vida, lo amé. Con una carta de té e infusiones maravillosa."</p>
-        </div>
-
-        <div class="review-card reveal">
-          <div class="review-head">
-            <span class="review-avatar">MV</span>
-            <div>
-              <strong>Mauricio Villalón</strong>
-              <span>Local Guide · 177 opiniones</span>
-            </div>
-          </div>
-          <span class="stars">★★★★☆</span>
-          <p>"La atención muy buena y el local muy bonito... el precio es bueno." <span class="review-note">— el dueño le respondió agradeciendo el comentario y el desafío a seguir mejorando.</span></p>
-        </div>
-      </div>
-
-      <div class="review-cta reveal">
-        <p>¿Ya nos visitaste?</p>
-        <a class="btn btn-primary" href="https://search.google.com/local/writereview?placeid=0x9662c514406024c9:0x5ad307fd9bc543bb" target="_blank" rel="noopener">Escribe tu reseña en Google</a>
-      </div>
-    </section>
-  </section>
-
-  <!-- ================= VISÍTANOS ================= -->
-  <section class="tab-section" id="visitanos" data-tab="visitanos">
-    <section class="section-inner">
-      <span class="eyebrow">Encuéntranos</span>
-      <h2 class="reveal">Visítanos</h2>
-
-      <div class="visit-grid">
-        <div class="visit-info reveal">
-
-          <div class="info-block">
-            <h4>Dirección</h4>
-            <p>Seminario 189, Providencia<br>Espacio con entrada y mesas accesibles para sillas de ruedas</p>
-          </div>
-
-          <div class="info-block">
-            <h4>Horario</h4>
-            <ul class="hours-list" id="hoursList">
-              <li data-day="1"><span>Lunes</span><span>8:00 – 19:30</span></li>
-              <li data-day="2"><span>Martes</span><span>8:00 – 19:30</span></li>
-              <li data-day="3"><span>Miércoles</span><span>8:00 – 19:30</span></li>
-              <li data-day="4"><span>Jueves</span><span>8:00 – 19:30</span></li>
-              <li data-day="5"><span>Viernes</span><span>8:00 – 19:30</span></li>
-              <li data-day="6"><span>Sábado</span><span>9:00 – 14:00</span></li>
-              <li data-day="0"><span>Domingo</span><span>9:00 – 14:00</span></li>
-            </ul>
-            <p class="open-status" id="openStatus"></p>
-          </div>
-
-          <div class="info-block">
-            <h4>Contacto</h4>
-            <!-- Google Maps no registra teléfono ni WhatsApp para este local (verificado en vivo),
-                 y la bio de Instagram tampoco expone ninguno. No se inventa ningún número:
-                 el único canal de contacto confirmado es Instagram. -->
-            <p>No hay teléfono ni WhatsApp registrado por el negocio — el canal de contacto confirmado es Instagram.</p>
-            <a class="btn btn-outline" href="https://www.instagram.com/cafe.alcubo/" target="_blank" rel="noopener">@cafe.alcubo en Instagram</a>
-          </div>
-
-          <div class="route-buttons">
-            <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=Seminario+189,Providencia&destination_place_id=0x9662c514406024c9:0x5ad307fd9bc543bb" target="_blank" rel="noopener">Cómo llegar (Maps)</a>
-            <a class="btn btn-outline" href="https://waze.com/ul?q=Seminario%20189%2C%20Providencia&navigate=yes" target="_blank" rel="noopener">Ir con Waze</a>
-          </div>
-        </div>
-
-        <div class="visit-map reveal">
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3329.220732708545!2d-70.6294994!3d-33.4435553!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9662c514406024c9%3A0x5ad307fd9bc543bb!2sCaf%C3%A9%20al%20Cubo%20%7C%20Cafeter%C3%ADa%20de%20Especialidad!5e0!3m2!1ses-419!2scl!4v1788917492390!5m2!1ses-419!2scl"
-            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-            referrerpolicy="strict-origin-when-cross-origin"
-            title="Ubicación de Café al Cubo en Google Maps"></iframe>
-        </div>
-      </div>
-    </section>
-  </section>
-
+<section class="apartado" id="visitanos">
+  <div class="cabeza">
+    <img src="fotos/cubo-fachada.webp" alt="" style="object-position:50% 50%" loading="lazy">
+    <div class="ancho"><h1>Visítanos</h1><p class="bajada">Seminario 189, Providencia</p><p class="estado"><span class="status-dot"></span><span id="statusText2"></span></p></div>
+  </div>
+  <div class="ancho par bloque arriba">
+    <div>
+      <h2>Horario</h2>
+      <ul data-horario-semana></ul>
+      <h2 class="otro">Escríbenos</h2>
+      <p class="botones">
+        <a class="boton" href="https://www.instagram.com/cafe.alcubo/" target="_blank" rel="noopener">Escribir por Instagram</a>
+        <a class="boton linea" href="https://www.google.com/maps/dir/?api=1&amp;destination=Caf%C3%A9%20al%20Cubo%2C%20Seminario%20189%2C%20Providencia" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        
+      </p>
+    </div>
+    <iframe title="Mapa de Café al Cubo" src="https://www.google.com/maps?q=Caf%C3%A9%20al%20Cubo%2C%20Seminario%20189%2C%20Providencia&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
 </main>
 
-<footer class="footer">
-  <div class="footer-inner">
-    <div class="brand footer-brand">
-      <img class="brand-cube" src="fotos/logo.jpg" alt="">
-      <span class="brand-name">Café al Cubo<sup>3</sup></span>
-    </div>
-    <p>Seminario 189, Providencia · Cafetería de especialidad</p>
-    <p class="footer-credit">Demo diseñada por <a href="#" target="_blank" rel="noopener">Matías Medina</a></p>
+<footer>
+  <div class="ancho pie">
+    <p class="marca">Café al Cubo</p>
+    <p>Seminario 189, Providencia</p>
+    <p><strong>Demo preparada por Matías Medina.</strong> No es la página oficial de Café al Cubo. Las fotos vienen de su ficha de Google y se pueden cambiar.</p>
   </div>
 </footer>
-
-<!-- Widget flotante: solo Instagram, único canal de contacto confirmado (sin WhatsApp/teléfono/delivery reales) -->
-<div class="floating-widget">
-  <a class="fab fab-instagram" href="https://www.instagram.com/cafe.alcubo/" target="_blank" rel="noopener" aria-label="Instagram">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
-  </a>
-</div>
-
+<script src="paginas.js"></script>
 <script src="script.js"></script>
-<script src="vida.js"></script>
-<script src="carta-fotos.js"></script>
-<script src="carrito.js"></script>
-<!-- Horario REAL de su ficha de Google Maps (11-09-2026). El módulo horario.js pinta la semana completa y el estado en vivo. -->
-<script>window.HORARIO={dias:["08:00 - 19:30","08:00 - 19:30","08:00 - 19:30","08:00 - 19:30","08:00 - 19:30","09:00 - 14:00","09:00 - 14:00"],fuente:"Google Maps, 11-09-2026"};</script>
+<script>window.HORARIO={"dias": ["08:00 - 19:30", "08:00 - 19:30", "08:00 - 19:30", "08:00 - 19:30", "08:00 - 19:30", "09:00 - 14:00", "09:00 - 14:00"], "fuente": "Google Maps, 11-09-2026"};</script>
 <script src="horario.js"></script>
-<!-- Redes sociales REALES del local, verificadas una por una. El modulo redes.js arma con esto la pestana Redes. -->
-<script>window.REDES={"intro": "Por Instagram nos escribes y ves lo que va saliendo de la vitrina.", "instagram": {"user": "cafe.alcubo", "seguidores": "2.917", "fotos": ["fotos/caneles.jpg", "fotos/latte-art.jpg", "fotos/matcha.jpg"]},
-  /* Ficha de Google. El cid sale del place id hexadecimal que esta
-     misma página ya guarda en su enlace de reseñas. */
-  google: {
-    cid: "6544583469320979387",
-    rating: "4,9",
-    resenas: "71"
-  }
-};</script>
-<script src="redes.js"></script>
-<script src="flotantes.js"></script>
-<script src="pulido.js"></script>
 </body>
 </html>

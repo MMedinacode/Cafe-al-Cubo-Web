@@ -1,0 +1,176 @@
+/* Todo el fondo es un solo recorrido: petróleo arriba, claro al medio, petróleo abajo. Ninguna sección corta en seco. */
+:root{--noche:#0b3b2a;--claro:#f1f6f2;--velo:#d3e6da;--medio:#5f9c80;--tinta:#0c241a;--suave:#40594d;--acento:#1c6b4c;--linea:#c2d6ca;--suelta:cubic-bezier(.22,1,.36,1);--menu:0px}
+*{box-sizing:border-box}
+html{background:var(--noche)}
+body{margin:0;background:var(--claro);color:var(--tinta);font:1.0625rem/1.55 Figtree,system-ui,sans-serif}
+.ancho{max-width:1180px;margin-inline:auto;padding-inline:20px}
+h1,h2{font-family:"Rubik",Figtree,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,1.7rem + 3.6vw,4.6rem);letter-spacing:-.022em}
+h2{font-size:clamp(1.9rem,1.55rem + 1.5vw,2.8rem);letter-spacing:-.015em}
+p{margin:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acento);outline-offset:3px}
+header :focus-visible,.cabeza :focus-visible{outline-color:#fff}
+main:focus{outline:0}
+.saltar{position:absolute;left:-999px}.saltar:focus{left:16px;top:8px;background:#fff;padding:10px;z-index:9}
+.js .apartado:not(.activo){display:none}
+.js .apartado{scroll-margin-top:66px} /* al entrar directo con #carta, que no quede bajo la barra */
+
+/* Menú: arriba en computador, abajo y al alcance del pulgar en celular */
+header{position:sticky;top:0;z-index:4;background:var(--noche);color:#fff}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.marca{display:inline-flex;align-items:center;min-height:44px;font:600 1.25rem "Rubik",sans-serif;text-decoration:none}
+nav a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-weight:500;color:rgb(255 255 255/.8)}
+nav a:hover,nav a[aria-current]{color:#fff}
+nav{position:relative}
+.riel{position:absolute;left:0;top:0;height:3px;background:#ef6a5b;transition:transform .35s var(--suelta),width .35s var(--suelta)}
+
+/* Cabeza de cada apartado: la foto se desvanece en el petróleo y este en el claro */
+.cabeza{--baja:90px;position:relative;isolation:isolate;overflow:clip;display:grid;align-items:end;min-height:400px;padding:130px 0 calc(var(--baja) + 50px);color:#fff;
+  background:linear-gradient(in oklab,var(--noche) calc(100% - var(--baja) - 40px),var(--medio) calc(100% - var(--baja)/2 - 20px),var(--claro))}
+.cabeza>img{position:absolute;inset:0;z-index:-2;width:100%;height:calc(100% - var(--baja));object-fit:cover;object-position:50% var(--y,50%);-webkit-mask:linear-gradient(transparent,#000 110px,#000 48%,transparent);mask:linear-gradient(transparent,#000 110px,#000 48%,transparent)}
+.cabeza::before{content:"";position:absolute;inset:0 0 var(--baja);z-index:-1;background:linear-gradient(transparent 12%,rgb(11 59 42/.72) 44%,rgb(11 59 42/.9) 66%,transparent)}
+.cabeza .ancho{width:100%}
+.bajada{font-size:1.2rem;color:rgb(255 255 255/.9);margin-top:16px;max-width:40ch}
+.estado{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:18px;min-height:1.5em}
+.status-dot{width:10px;height:10px;border-radius:50%;background:#7fd59a!important}.status-dot.closed{background:#f0a48f!important}
+
+.botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:8px;background:var(--acento);color:#fff;border:1px solid var(--acento);text-decoration:none;font-weight:600;transition:background .15s,color .15s,scale .15s var(--suelta)}
+.boton:hover{background:#124a34}.boton:active{scale:.97;transition-duration:.08s}
+.boton.claro{background:var(--claro);border-color:var(--claro);color:var(--tinta)}.boton.claro:hover{background:var(--velo)}
+.boton.linea{background:none;border-color:currentColor;color:inherit}.boton.linea:hover{background:rgb(28 107 76/.16)}
+.boton.chico{min-height:44px;padding:0 16px}
+
+.bloque{padding-block:24px 80px}
+.velo{padding-block:110px;background:linear-gradient(in oklab,var(--claro),var(--velo) 35%,var(--velo) 65%,var(--claro))}
+.titular{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
+.enlace{font-weight:600;padding:10px 0;text-underline-offset:5px}
+.grande-texto{font-size:1.25rem;line-height:1.5;color:var(--suave);margin-top:18px;max-width:38ch;overflow-wrap:anywhere}
+.par{display:grid;gap:36px}
+.par>img,.galeria img,.destacados img{border-radius:8px}
+.par>img{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+.destacados{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.destacados a{display:grid;grid-template-columns:1fr auto;gap:12px 16px;text-decoration:none}
+.destacados img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;transition:filter .2s}
+.destacados a:hover img{filter:brightness(1.08)}.destacados a:hover .name{text-decoration:underline;text-underline-offset:4px}
+
+/* Si el panel se demora, a los 0,6 s se avisa en vez de dejar el espacio en blanco. */
+#lista:empty::before{content:"Cargando la carta…";color:var(--suave);animation:aparecer .3s .6s both}
+#lista h2{margin:44px 0 12px}#lista h2:first-child{margin-top:0}
+.productos{list-style:none;margin:0;padding:0;display:grid}
+.menu-item{display:grid;grid-template-columns:88px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--linea);min-height:88px}
+.menu-item.sin-foto{grid-template-columns:1fr auto}
+.menu-item img{width:88px;height:88px;object-fit:cover;border-radius:8px}
+.name{font:600 1.1rem/1.25 Figtree,sans-serif;margin:0;overflow-wrap:anywhere}
+.desc{margin-top:3px;color:var(--suave)}
+.price{font-weight:600;font-size:1.1rem;font-variant-numeric:tabular-nums}
+
+.cuidados{display:grid;gap:24px;margin:28px 0 48px}
+.cuidados dt{font-weight:600;font-size:1.15rem}.cuidados dd{margin:4px 0 0;color:var(--suave);max-width:34ch}
+.galeria{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.galeria img{width:100%;height:100%;aspect-ratio:1;object-fit:cover}
+.galeria img:first-child{grid-column:1/-1;aspect-ratio:3/2}
+
+.resenas{display:grid;gap:44px}
+.resenas figure{margin:0}
+blockquote{margin:0;font-size:1.3rem;line-height:1.4}
+.primera blockquote{font:700 clamp(1.8rem,1.4rem + 1.8vw,3rem)/1.18 "Rubik",sans-serif;letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
+figcaption{margin-top:12px;color:var(--suave)}
+
+[data-horario-semana]{margin-top:16px!important}
+[data-horario-semana] li{font-size:1.05rem!important;border-color:var(--linea)!important}
+.otro{margin-top:44px}
+iframe{background:var(--velo);width:100%;height:100%;min-height:380px;border:0;border-radius:8px}
+
+footer{color:rgb(255 255 255/.8);background:linear-gradient(in oklab,var(--claro),var(--medio) 105px,var(--noche) 210px);padding-top:220px}
+.pie{padding-bottom:48px;display:grid;gap:12px}.pie .marca{color:#fff}.pie p{max-width:64ch}
+
+@media(max-width:819px){
+  nav{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--noche);padding-bottom:env(safe-area-inset-bottom)}
+  nav a{font-size:.86rem;min-height:56px}
+  footer{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+  :root{--menu:calc(56px + env(safe-area-inset-bottom))}
+}
+@media(max-width:480px){.boton:not(.chico){width:100%}}
+@media(min-width:820px){
+  .ancho{padding-inline:40px}
+  .barra .marca{white-space:nowrap}
+  nav{display:flex;gap:6px}nav a{padding-inline:14px}
+  .cabeza{--baja:130px;min-height:540px;padding-bottom:190px}
+  .bloque{padding-block:48px 110px}
+  .par{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.par.arriba{align-items:stretch}
+  .par>img{aspect-ratio:5/4}
+  .destacados{grid-template-columns:repeat(3,1fr)}
+  .productos{grid-template-columns:1fr 1fr;column-gap:64px}
+  .cuidados{grid-template-columns:repeat(3,1fr)}
+  .galeria{grid-template-columns:2fr 1fr 1fr;gap:16px}.galeria img,.galeria img:first-child{grid-column:auto;aspect-ratio:auto;height:340px}
+  .resenas{grid-template-columns:1fr 1fr;gap:64px}.primera{grid-column:1/-1}
+}
+/* Recorrido de la portada. Sin .anda (movimiento reducido o sin JS) queda la primera foto fija. */
+.escenario{position:relative;isolation:isolate;overflow:clip;height:calc(100svh - 66px);min-height:560px;color:#fff;background:var(--noche)}
+.escenario>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.escenario::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--noche),transparent 110px,transparent 20%,rgb(11 59 42/.45) 40%,rgb(11 59 42/.82) 62%,var(--noche))}
+.escena{position:absolute;inset:auto 0 calc(var(--menu) + 28px);z-index:1;width:100%;max-width:1180px;margin-inline:auto;padding-inline:20px}
+.escenario :focus-visible{outline-color:#fff}
+html:not(.anda) :is(.escenario>img:not(:nth-of-type(3)),.escena~.escena){display:none}
+#barra{list-style:none;margin:14px 0 0;padding:0;max-width:520px}
+#barra li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgb(255 255 255/.28);font-size:1.2rem}
+.salida{padding-top:200px;background:linear-gradient(in oklab,var(--noche),var(--medio) 95px,var(--claro) 190px)}
+
+.anda .camino{height:270svh;view-timeline:--camino block;view-timeline-inset:66px 0px}
+.anda .escenario{position:sticky;top:66px}
+/* Todo depende de cuánto se ha bajado (de 0 a 1), solo con escala, posición y opacidad: lo que el celular mueve sin esfuerzo. */
+.anda :is(.escenario>img,.escena){animation:1s linear calc(var(--p,0)*-1s) both paused;will-change:transform,opacity}
+.anda .escenario>img:nth-of-type(3){animation-name:salon;transform-origin:44% 62%}
+.anda .escenario>img:nth-of-type(2){animation-name:barra;transform-origin:44% 60%}
+.anda .escenario>img:nth-of-type(1){animation-name:mesa;transform-origin:60% 62%}
+.anda .escena:nth-of-type(1){animation-name:sale}
+.anda .escena:nth-of-type(2){animation-name:pasa}
+.anda .escena:nth-of-type(3){animation-name:queda}
+@supports(animation-timeline:view()){
+  .anda :is(.escenario>img,.escena){animation-delay:0s;animation-play-state:running;animation-timeline:--camino;animation-range:contain}
+}
+@keyframes salon{28%{opacity:1}44%,100%{transform:scale(1.75);opacity:0;visibility:hidden}}
+@keyframes barra{0%,24%{transform:none}62%{opacity:1}78%,100%{transform:scale(1.5);opacity:0;visibility:hidden}}
+@keyframes mesa{0%,58%{transform:none}100%{transform:scale(1.16)}}
+@keyframes sale{0%,12%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-28px);visibility:hidden}}
+@keyframes pasa{0%,25%{opacity:0;transform:translateY(28px);visibility:hidden}37%,60%{opacity:1;transform:none;visibility:visible}72%,100%{opacity:0;transform:translateY(-28px);visibility:hidden}}
+@keyframes queda{0%,71%{opacity:0;transform:translateY(28px);visibility:hidden}84%,100%{opacity:1;transform:none;visibility:visible}}
+
+@media(min-width:820px){.escena{padding-inline:40px;bottom:56px}}
+/* Pantalla baja (celular acostado o muy chico): no cabe el recorrido. Queda la primera foto y el alto lo pone el texto. */
+@media(max-height:599px){
+  .anda .camino{height:auto}
+  .escenario,.anda .escenario{position:relative;top:0;height:auto;min-height:0}
+  .escenario>img:not(:nth-of-type(3)),.escena~.escena{display:none}
+  .anda :is(.escenario>img,.escena){animation:none!important}
+  .escena{position:relative;inset:auto;padding-block:48px calc(var(--menu) + 28px)}
+  h1{font-size:2.3rem}
+}
+
+/* Detalles */
+.sube{opacity:0;transform:translateY(22px);transition:opacity .5s var(--suelta) calc(var(--i)*60ms),transform .6s var(--suelta) calc(var(--i)*60ms)}
+:is(.par>img,.galeria img).sube:not(.visto){transform:scale(.95)}
+.sube.visto{opacity:1;transform:none}
+.anda .escena:first-of-type>*{animation:aparecer .6s var(--suelta) both}
+.anda .escena:first-of-type>:nth-child(2){animation-delay:.07s}.anda .escena:first-of-type>:nth-child(3){animation-delay:.14s}.anda .escena:first-of-type>:nth-child(4){animation-delay:.21s}
+.anda .cabeza>img{animation:llegar 1.2s var(--suelta)}
+.anda .cabeza .ancho>*{animation:aparecer .6s var(--suelta) both}.anda .cabeza .ancho>:nth-child(n+2){animation-delay:.08s}
+.anda .status-dot:not(.closed){position:relative}
+.anda .status-dot:not(.closed)::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:latido 1.6s ease-out .8s 3 both}
+@keyframes aparecer{from{opacity:0;transform:translateY(16px)}}
+@keyframes llegar{from{transform:scale(1.07)}}
+@keyframes latido{from{opacity:.7}to{opacity:0;transform:scale(2.8)}}
+/* Al cambiar de apartado el contenido entra desde el lado hacia donde se avanza; la barra y el menú no se mueven. */
+header{view-transition-name:barra}nav{view-transition-name:menu}
+::view-transition-old(root){animation:.12s ease-out both irse}
+::view-transition-new(root){animation:.35s var(--suelta) both venir}
+@keyframes irse{to{opacity:0}}
+@keyframes venir{from{opacity:0;transform:translateX(var(--lado,0))}}
+@media(prefers-reduced-motion:reduce){.boton,.riel,.destacados img{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+.nota{font-weight:600;margin-top:14px}.precio-falta{color:var(--suave);font-weight:500;font-size:1rem}
+.escena .botones{margin-top:20px}

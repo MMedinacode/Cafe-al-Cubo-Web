@@ -1,113 +1,132 @@
-// ===== Loader breve =====
-window.addEventListener('load', () => {
-  const loader = document.getElementById('loader');
-  setTimeout(() => loader.classList.add('hide'), 350);
-});
-
-// ===== Navegación por pestañas =====
-const tabLinks = document.querySelectorAll('[data-tab-link]');
-const tabSections = document.querySelectorAll('.tab-section');
-const navLinksEls = document.querySelectorAll('.nav-link[data-tab-link]');
-
-function goToTab(tabId){
-  tabSections.forEach(s => s.classList.toggle('active', s.dataset.tab === tabId));
-  navLinksEls.forEach(n => n.classList.toggle('active', n.dataset.tabLink === tabId));
-  window.scrollTo({top:0, behavior:'instant' in window ? 'instant' : 'auto'});
-  closeMenu();
-  runScrollReveal();
-}
-
-tabLinks.forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    goToTab(link.dataset.tabLink);
-  });
-});
-
-// ===== Carta por secciones (pestañas) =====
-const menuTabs = document.querySelectorAll('.menu-tab');
-const menuCats = document.querySelectorAll('.menu-cat');
-menuTabs.forEach(tab => {
-  tab.addEventListener('click', () => {
-    menuTabs.forEach(t => t.classList.toggle('active', t === tab));
-    menuCats.forEach(c => {
-      const activo = c.dataset.cat === tab.dataset.cat;
-      c.classList.toggle('active', activo);
-      if (activo) c.classList.add('revealed');
-    });
-  });
-});
-
-// ===== Menú hamburguesa mobile =====
-const hamburger = document.getElementById('hamburger');
-const navLinksWrap = document.getElementById('navLinks');
-const navOverlay = document.getElementById('navOverlay');
-
-function openMenu(){
-  hamburger.classList.add('open');
-  navLinksWrap.classList.add('open');
-  navOverlay.classList.add('show');
-  hamburger.setAttribute('aria-expanded','true');
-}
-function closeMenu(){
-  hamburger.classList.remove('open');
-  navLinksWrap.classList.remove('open');
-  navOverlay.classList.remove('show');
-  hamburger.setAttribute('aria-expanded','false');
-}
-hamburger.addEventListener('click', () => {
-  hamburger.classList.contains('open') ? closeMenu() : openMenu();
-});
-navOverlay.addEventListener('click', closeMenu);
-
-// ===== Scroll reveal (con red de seguridad por si IntersectionObserver no dispara a tiempo) =====
-function runScrollReveal(){
-  const items = document.querySelectorAll('.tab-section.active .reveal');
-  if(!('IntersectionObserver' in window)){
-    items.forEach(el => el.classList.add('revealed'));
-    return;
+// Si el panel responde, manda su carta; si no, se usa esta.
+const MENU = window.DATOS?.menu || {
+ "0": {
+  "label": "Pastelería propia",
+  "items": [
+   {
+    "n": "Canelé",
+    "d": "Receta de la casa",
+    "p": 2500,
+    "img": "cubo-caneles.webp"
+   },
+   {
+    "n": "Galleta pie de limón",
+    "d": "",
+    "p": 2700
+   },
+   {
+    "n": "Galleta",
+    "d": "",
+    "p": 2500
+   }
+  ]
+ },
+ "1": {
+  "label": "Café y bebidas",
+  "items": [
+   {
+    "n": "Capuchino",
+    "d": "",
+    "p": 0,
+    "img": "cubo-latte-art.webp"
+   },
+   {
+    "n": "Matcha",
+    "d": "",
+    "p": 0,
+    "img": "cubo-matcha.webp"
+   },
+   {
+    "n": "Café frío",
+    "d": "",
+    "p": 0,
+    "img": "cubo-coldbrew-brownie.webp"
+   },
+   {
+    "n": "Flat white",
+    "d": "",
+    "p": 0
+   },
+   {
+    "n": "Tés e infusiones",
+    "d": "",
+    "p": 0
+   },
+   {
+    "n": "Jugo embotellado",
+    "d": "",
+    "p": 2800
+   }
+  ]
+ },
+ "2": {
+  "label": "Salado",
+  "items": [
+   {
+    "n": "Tostadas con palta",
+    "d": "",
+    "p": 0,
+    "img": "cubo-tostadas-palta.webp"
+   },
+   {
+    "n": "Planchado",
+    "d": "Sándwich prensado",
+    "p": 0
+   }
+  ]
+ }
+};
+const crear = (tag, clase, texto) => { const e = document.createElement(tag); e.className = clase; if (texto) e.textContent = texto; return e; };
+// Las fotos propias tienen versión liviana (.webp) y una chica para la lista; las que sube el dueño vienen con su enlace completo.
+const ponerFoto = (im, f, carpeta = '') => {
+  im.alt = ''; im.loading = 'lazy';
+  if (/^https?:/.test(f)) { im.src = f; return; }
+  im.onerror = () => { im.onerror = null; im.src = 'fotos/' + f; };
+  im.src = 'fotos/' + carpeta + f.replace(/\.jpe?g$/, '.webp');
+};
+const precio = p => p ? '$' + p.toLocaleString('es-CL') : 'Consultar';
+for (const c of Object.values(MENU)) {
+  const ul = crear('ul', 'productos');
+  for (const i of c.items) {
+    const li = crear('li', i.img ? 'menu-item' : 'menu-item sin-foto');
+    if (i.img) {
+      const im = crear('img', '');
+      ponerFoto(im, i.img, 'mini/'); im.width = im.height = 88;
+      li.append(im);
+    }
+    const t = crear('div', ''); t.append(crear('h3', 'name', i.n)); if (i.d) t.append(crear('p', 'desc', i.d));
+    li.append(t, crear('span', 'price', precio(i.p)));
+    ul.append(li);
   }
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){
-        entry.target.classList.add('revealed');
-        io.unobserve(entry.target);
-      }
-    });
-  }, {threshold:.12});
-  items.forEach(el => io.observe(el));
-
-  // Red de seguridad: si algo queda sin revelar pasado 1.2s, se muestra igual
-  setTimeout(() => {
-    document.querySelectorAll('.tab-section.active .reveal:not(.revealed)').forEach(el => {
-      el.classList.add('revealed');
-    });
-  }, 1200);
+  document.getElementById('lista').append(crear('h2', '', c.label), ul);
 }
-document.addEventListener('DOMContentLoaded', runScrollReveal);
-
-// ===== Horario en vivo =====
-function updateSchedule(){
-  const now = new Date();
-  const day = now.getDay(); // 0 domingo ... 6 sábado
-  const hour = now.getHours() + now.getMinutes()/60;
-
-  document.querySelectorAll('#hoursList li').forEach(li => {
-    li.classList.toggle('today', Number(li.dataset.day) === day);
-  });
-
-  let open = false;
-  if(day >= 1 && day <= 5){
-    open = hour >= 8 && hour < 19.5;
-  } else {
-    open = hour >= 9 && hour < 14;
+// Portada: el primer producto con foto de cada categoría y luego los que sigan. Tres van en la barra y tres abajo. Salen de la carta, así el precio nunca queda distinto.
+const conFoto = Object.values(MENU).map(c => c.items.filter(i => i.img));
+const todos = Object.values(MENU).map(c => c.items);
+const elegidos = [...conFoto.map(l => l[0]), ...conFoto.flatMap(l => l.slice(1)), ...todos.map(l => l[0]), ...todos.flat()].filter((i, n, todos) => i && todos.indexOf(i) === n);
+for (const i of elegidos.slice(0, 3)) {
+  const li = crear('li', ''); li.append(crear('span', '', i.n)); if (i.p) li.append(crear('span', 'price', precio(i.p)));
+  document.getElementById('barra').append(li);
+}
+for (const i of elegidos.slice(3, 6).filter(i => i.img)) {
+  const li = crear('li', ''), a = crear('a', ''), im = crear('img', '');
+  a.href = '#carta'; ponerFoto(im, i.img);
+  a.append(im, crear('span', 'name', i.n), crear('span', 'price', precio(i.p)));
+  li.append(a);
+  document.getElementById('destacados').append(li);
+}
+if (!document.querySelector('#destacados li')) document.getElementById('destacados').closest('.bloque').hidden = true;
+if (document.documentElement.classList.contains('anda')) {
+  // Los bloques suben suave la primera vez que se ven, uno tras otro dentro de su grupo.
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
+  for (const e of document.querySelectorAll('.salida .titular,.destacados li,.par>*,.velo h2,.cuidados>div,.galeria img,#lista h2,.menu-item,.resenas figure')) {
+    e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 4);
+    e.classList.add('sube'); io.observe(e);
   }
-
-  const statusEl = document.getElementById('openStatus');
-  if(statusEl){
-    statusEl.textContent = open ? 'Abierto ahora' : 'Cerrado ahora';
-    statusEl.classList.toggle('open', open);
-    statusEl.classList.toggle('closed', !open);
+  // El recorrido lo mueve el navegador. Los que aún no saben (iPhone antes de iOS 26, Firefox) lo reciben desde aquí.
+  if (!CSS.supports('animation-timeline: view()')) {
+    const camino = document.querySelector('.camino'), escenario = camino.firstElementChild;
+    const avanzar = () => camino.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / (camino.offsetHeight - escenario.offsetHeight || 1))));
+    addEventListener('scroll', avanzar, { passive: true }); avanzar();
   }
 }
-updateSchedule();
